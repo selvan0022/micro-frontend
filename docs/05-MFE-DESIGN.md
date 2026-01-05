@@ -1,8 +1,13 @@
-# Micro Front-End (MFE) Architecture Design
+# 🏗️ Micro Frontend (MFE) Architecture - Host Controls Auth
 
 ## Overview
 
-The frontend is built using **Webpack 5 Module Federation** pattern, allowing independent development, testing, and deployment of React modules.
+This is a **Host-Controlled Micro Frontend Architecture** where:
+
+- **Host (Shell)** - Controls all authentication and authorization
+- **Remote Modules** - Consume auth from host, focus on business logic
+- **Module Federation** - Webpack 5 / Vite Module Federation for module loading
+- **Shared State** - Auth state shared globally via Context API
 
 ## MFE Architecture
 

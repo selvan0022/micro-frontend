@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     environment: str = "development"
 
     # Database
-    database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/enterprise_grid"
+    database_url: str = "sqlite+aiosqlite:///./enterprise_grid.db"
     database_echo: bool = True
 
     # JWT
@@ -32,6 +32,9 @@ class Settings(BaseSettings):
         "http://localhost:3000",
         "http://localhost:3001",
         "http://localhost:5173",
+        "http://localhost:5172",
+        "http://localhost:5174",
+        "http://localhost:5175",
     ]
 
     # Logging

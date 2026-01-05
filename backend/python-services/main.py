@@ -16,6 +16,11 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+# Log startup info
+logger.info(f"Starting {settings.app_name} v{settings.app_version}")
+logger.info(f"Debug: {settings.debug}")
+logger.info(f"CORS Origins: {settings.cors_origins}")
+
 # Create FastAPI app
 app = FastAPI(
     title=settings.app_name,
@@ -30,8 +35,10 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"],
     allow_headers=["*"],
+    expose_headers=["*"],
+    max_age=3600,
 )
 
 # Add request logging middleware

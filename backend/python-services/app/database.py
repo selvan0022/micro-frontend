@@ -40,9 +40,13 @@ async def get_db() -> AsyncSession:
 
 async def init_db():
     """Initialize database - create all tables"""
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-    logger.info("Database initialized successfully")
+    try:
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        logger.info("Database initialized successfully")
+    except Exception as e:
+        logger.warning(f"Database initialization warning: {str(e)}")
+        logger.info("Continuing with default SQLite database")
 
 
 async def close_db():

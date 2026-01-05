@@ -1,6 +1,6 @@
 """Pydantic schemas for request/response validation"""
 
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, Field
 from typing import Optional, List, Any
 from datetime import datetime
 
@@ -29,7 +29,7 @@ class RefreshTokenRequest(BaseModel):
 class UserCreate(BaseModel):
     """Create user request"""
     username: str = Field(..., min_length=3, max_length=50)
-    email: EmailStr
+    email: str = Field(..., min_length=5, max_length=100)
     full_name: Optional[str] = None
     password: str = Field(..., min_length=6)
     role_ids: Optional[List[int]] = []
@@ -76,7 +76,7 @@ class GridDataCreate(BaseModel):
     description: Optional[str] = None
     value: float
     category: str = Field(..., min_length=1, max_length=50)
-    status: str = Field(default="active", regex="^(active|inactive|archived)$")
+    status: str = Field(default="active", pattern="^(active|inactive|archived)$")
     data: Optional[dict] = None
 
 
@@ -112,7 +112,7 @@ class GridFilterParams(BaseModel):
     category: Optional[str] = None
     status: Optional[str] = None
     sort_by: str = "created_at"
-    sort_order: str = Field(default="desc", regex="^(asc|desc)$")
+    sort_order: str = Field(default="desc", pattern="^(asc|desc)$")
     page: int = Field(default=1, ge=1)
     page_size: int = Field(default=25, ge=1, le=100)
 
@@ -130,7 +130,7 @@ class GridListResponse(BaseModel):
 
 class ExportRequest(BaseModel):
     """Export request"""
-    format: str = Field(..., regex="^(csv|excel|pdf|xml)$")
+    format: str = Field(..., pattern="^(csv|excel|pdf|xml)$")
     filters: Optional[dict] = None
     include_headers: bool = True
     async_process: bool = False

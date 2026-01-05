@@ -1,0 +1,23 @@
+{
+  "name": "enterprise-grid-frontend",
+  "version": "1.0.0",
+  "description": "Enterprise Grid Platform - Frontend with Micro-Frontend Architecture",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces",
+    "build": "npm run build --workspaces",
+    "preview": "npm run preview --workspaces",
+    "lint": "npm run lint --workspaces"
+  },
+  "keywords": [
+    "react",
+    "vite",
+    "module-federation",
+    "micro-frontend"
+  ],
+  "author": "",
+  "license": "MIT"
+}

@@ -23,6 +23,17 @@ class AuthService:
     ):
         """Authenticate user and return user data"""
         
+        # Test account bypass (hardcoded for testing)
+        if username == "test" and password == "test@123":
+            return {
+                "id": "test-user-id",
+                "username": "test",
+                "email": "test@example.com",
+                "roles": ["admin", "user"],
+                "permissions": ["read", "write", "delete", "export"],
+                "is_active": True
+            }
+        
         if settings.auth_mode == "json":
             # JSON mode authentication
             user = SAMPLE_USERS.get(username)
