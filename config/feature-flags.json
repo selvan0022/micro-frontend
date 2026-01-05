@@ -1,0 +1,86 @@
+{
+  "featureFlags": [
+    {
+      "name": "ENABLE_ADVANCED_FILTERING",
+      "description": "Enable advanced column filtering with multiple conditions",
+      "enabled": true,
+      "environment": "production"
+    },
+    {
+      "name": "ENABLE_GROUP_BY",
+      "description": "Enable row/column grouping functionality",
+      "enabled": true,
+      "environment": "production"
+    },
+    {
+      "name": "ENABLE_EXPORT_EXCEL",
+      "description": "Enable Excel export format",
+      "enabled": true,
+      "environment": "production"
+    },
+    {
+      "name": "ENABLE_EXPORT_PDF",
+      "description": "Enable PDF export format",
+      "enabled": true,
+      "environment": "production"
+    },
+    {
+      "name": "ENABLE_EXPORT_XML",
+      "description": "Enable XML export format",
+      "enabled": false,
+      "environment": "production"
+    },
+    {
+      "name": "ENABLE_REAL_TIME_UPDATES",
+      "description": "Enable WebSocket-based real-time data updates",
+      "enabled": false,
+      "environment": "production"
+    },
+    {
+      "name": "ENABLE_AUDIT_LOGGING",
+      "description": "Enable comprehensive audit trail logging",
+      "enabled": true,
+      "environment": "production"
+    },
+    {
+      "name": "ENABLE_OFFLINE_MODE",
+      "description": "Enable offline capability with local storage",
+      "enabled": false,
+      "environment": "production"
+    },
+    {
+      "name": "ENABLE_2FA",
+      "description": "Enable two-factor authentication",
+      "enabled": false,
+      "environment": "production"
+    },
+    {
+      "name": "ENABLE_DARK_MODE",
+      "description": "Enable dark mode theme",
+      "enabled": true,
+      "environment": "production"
+    },
+    {
+      "name": "MAX_GRID_ROWS_LIMIT",
+      "description": "Maximum rows returnable from grid (100000 default)",
+      "enabled": true,
+      "environment": "production"
+    },
+    {
+      "name": "ASYNC_EXPORT_THRESHOLD",
+      "description": "Row count threshold for async export (10000 default)",
+      "enabled": true,
+      "environment": "production"
+    }
+  ],
+  "featureFlagValues": {
+    "MAX_GRID_ROWS_LIMIT": 100000,
+    "ASYNC_EXPORT_THRESHOLD": 10000,
+    "MAX_EXPORT_RECORDS": 1000000,
+    "EXPORT_TIMEOUT_SECONDS": 300,
+    "JWT_EXPIRY_MINUTES": 60,
+    "REFRESH_TOKEN_EXPIRY_DAYS": 7,
+    "MAX_FAILED_LOGIN_ATTEMPTS": 5,
+    "ACCOUNT_LOCK_DURATION_MINUTES": 30
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "gridConfig": {
+    "configKey": "employee-grid",
+    "columns": [
+      {
+        "id": "emp_id",
+        "name": "Employee ID",
+        "dataType": "string",
+        "width": 150,
+        "visible": true,
+        "filterable": true,
+        "sortable": true,
+        "frozen": true,
+        "groupable": false,
+        "sortOrder": 1
+      },
+      {
+        "id": "emp_name",
+        "name": "Name",
+        "dataType": "string",
+        "width": 200,
+        "visible": true,
+        "filterable": true,
+        "sortable": true,
+        "frozen": false,
+        "groupable": true,
+        "sortOrder": 2
+      },
+      {
+        "id": "email",
+        "name": "Email",
+        "dataType": "string",
+        "width": 250,
+        "visible": true,
+        "filterable": true,
+        "sortable": true,
+        "frozen": false,
+        "groupable": false,
+        "sortOrder": 3
+      },
+      {
+        "id": "department",
+        "name": "Department",
+        "dataType": "select",
+        "width": 150,
+        "visible": true,
+        "filterable": true,
+        "sortable": true,
+        "frozen": false,
+        "groupable": true,
+        "sortOrder": 4,
+        "options": ["HR", "IT", "Sales", "Finance", "Marketing"]
+      },
+      {
+        "id": "job_title",
+        "name": "Job Title",
+        "dataType": "string",
+        "width": 180,
+        "visible": true,
+        "filterable": true,
+        "sortable": true,
+        "frozen": false,
+        "groupable": false,
+        "sortOrder": 5
+      },
+      {
+        "id": "salary",
+        "name": "Salary",
+        "dataType": "number",
+        "width": 120,
+        "visible": true,
+        "filterable": true,
+        "sortable": true,
+        "frozen": false,
+        "groupable": false,
+        "format": "currency",
+        "formatOptions": {
+          "currency": "USD",
+          "currencyDisplay": "symbol"
+        },
+        "sortOrder": 6
+      },
+      {
+        "id": "hire_date",
+        "name": "Hire Date",
+        "dataType": "date",
+        "width": 120,
+        "visible": true,
+        "filterable": true,
+        "sortable": true,
+        "frozen": false,
+        "groupable": false,
+        "format": "date-short",
+        "sortOrder": 7
+      },
+      {
+        "id": "is_active",
+        "name": "Active",
+        "dataType": "boolean",
+        "width": 80,
+        "visible": true,
+        "filterable": true,
+        "sortable": true,
+        "frozen": false,
+        "groupable": false,
+        "sortOrder": 8
+      }
+    ],
+    "behavior": {
+      "pagination": true,
+      "pageSize": 50,
+      "virtualization": true,
+      "columnReordering": true,
+      "rowSelection": true,
+      "multiSelect": true,
+      "checkboxSelection": true,
+      "frozenColumnCount": 1,
+      "frozenRowCount": 0
+    },
+    "filtering": {
+      "enableAdvanced": true,
+      "filterLayout": "inline",
+      "operators": [
+        "equals",
+        "contains",
+        "startsWith",
+        "endsWith",
+        "greaterThan",
+        "lessThan",
+        "between",
+        "in",
+        "notEquals"
+      ]
+    },
+    "grouping": {
+      "enableGrouping": true,
+      "groupHeaders": true,
+      "groupSummary": true,
+      "defaultGroupField": "department"
+    },
+    "sorting": {
+      "enableSorting": true,
+      "multiSort": false,
+      "defaultSort": {
+        "field": "emp_id",
+        "direction": "asc"
+      }
+    }
+  }
+}

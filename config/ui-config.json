@@ -1,0 +1,72 @@
+{
+  "app": {
+    "name": "Enterprise Grid Platform",
+    "version": "1.0.0",
+    "environment": "development",
+    "apiBaseUrl": "http://localhost:8080/api"
+  },
+  "features": {
+    "enableAdvancedFiltering": true,
+    "enableGrouping": true,
+    "enableExport": true,
+    "enablePdfExport": true,
+    "enableXmlExport": true,
+    "enableRealTimeUpdates": false,
+    "maxConcurrentRequests": 5,
+    "enableOfflineMode": false
+  },
+  "auth": {
+    "mode": "database",
+    "tokenExpiryMinutes": 60,
+    "refreshTokenExpiryDays": 7,
+    "loginRedirectUrl": "/dashboard",
+    "logoutRedirectUrl": "/login",
+    "enableRememberMe": false
+  },
+  "grid": {
+    "pageSize": 50,
+    "enableVirtualization": true,
+    "enableFrozenColumns": true,
+    "enableColumnGrouping": true,
+    "enableColumnReordering": true,
+    "enableRowSelection": true,
+    "enableMultiSelect": true,
+    "defaultSortField": "id",
+    "defaultSortDirection": "asc",
+    "rowHeight": 40,
+    "headerHeight": 40,
+    "virtualizationThreshold": 100
+  },
+  "export": {
+    "formats": ["excel", "csv", "pdf", "xml"],
+    "maxRecordsPerExport": 100000,
+    "enableAsync": true,
+    "asyncTimeoutSeconds": 300,
+    "storageType": "filesystem",
+    "retentionDays": 7
+  },
+  "columns": {
+    "visibility": {
+      "enableCheckbox": true,
+      "persistUserPreferences": true,
+      "storageType": "localStorage"
+    }
+  },
+  "ui": {
+    "theme": "light",
+    "enableDarkMode": true,
+    "iconLibrary": "material-icons",
+    "animationsEnabled": true,
+    "toastPosition": "bottom-right"
+  },
+  "logging": {
+    "level": "info",
+    "enableConsoleLogging": true,
+    "enableFileLogging": false
+  },
+  "cache": {
+    "enableCache": true,
+    "ttlMinutes": 5,
+    "maxSize": 100
+  }
+}

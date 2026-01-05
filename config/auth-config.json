@@ -1,0 +1,70 @@
+{
+  "users": [
+    {
+      "id": "user-1",
+      "username": "admin",
+      "email": "admin@example.com",
+      "password": "$2b$12$K8XgVJzk.Z0K5p0gZZUvO.eY5vSy0dLZf2QjFz5uL5kQ1p0gZZUvO",
+      "firstName": "Admin",
+      "lastName": "User",
+      "roles": ["ADMIN", "USER"],
+      "permissions": ["read", "write", "delete", "export", "configure", "manage_users"],
+      "isActive": true
+    },
+    {
+      "id": "user-2",
+      "username": "manager",
+      "email": "manager@example.com",
+      "password": "$2b$12$K8XgVJzk.Z0K5p0gZZUvO.eY5vSy0dLZf2QjFz5uL5kQ1p0gZZUvO",
+      "firstName": "Manager",
+      "lastName": "User",
+      "roles": ["MANAGER", "USER"],
+      "permissions": ["read", "write", "export"],
+      "isActive": true
+    },
+    {
+      "id": "user-3",
+      "username": "user1",
+      "email": "user1@example.com",
+      "password": "$2b$12$K8XgVJzk.Z0K5p0gZZUvO.eY5vSy0dLZf2QjFz5uL5kQ1p0gZZUvO",
+      "firstName": "Regular",
+      "lastName": "User",
+      "roles": ["USER"],
+      "permissions": ["read", "export"],
+      "isActive": true
+    },
+    {
+      "id": "user-4",
+      "username": "viewer",
+      "email": "viewer@example.com",
+      "password": "$2b$12$K8XgVJzk.Z0K5p0gZZUvO.eY5vSy0dLZf2QjFz5uL5kQ1p0gZZUvO",
+      "firstName": "View Only",
+      "lastName": "User",
+      "roles": ["VIEWER"],
+      "permissions": ["read"],
+      "isActive": true
+    }
+  ],
+  "roles": {
+    "ADMIN": {
+      "name": "ADMIN",
+      "description": "Administrator with full access",
+      "permissions": ["read", "write", "delete", "export", "configure", "manage_users", "manage_roles"]
+    },
+    "MANAGER": {
+      "name": "MANAGER",
+      "description": "Manager with read/write access to own department",
+      "permissions": ["read", "write", "export", "view_reports"]
+    },
+    "USER": {
+      "name": "USER",
+      "description": "Standard user with read and export access",
+      "permissions": ["read", "export"]
+    },
+    "VIEWER": {
+      "name": "VIEWER",
+      "description": "Read-only access",
+      "permissions": ["read"]
+    }
+  }
+}
