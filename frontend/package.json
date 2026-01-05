@@ -1,7 +1,7 @@
 {
-  "name": "enterprise-grid-frontend",
+  "name": "enterprise-grid-platform-frontend",
   "version": "1.0.0",
-  "description": "Enterprise Grid Platform - Frontend with Micro-Frontend Architecture",
+  "description": "Micro Frontend Architecture for Enterprise Grid Platform",
   "private": true,
   "workspaces": [
     "packages/*"
@@ -9,15 +9,11 @@
   "scripts": {
     "dev": "npm run dev --workspaces",
     "build": "npm run build --workspaces",
-    "preview": "npm run preview --workspaces",
-    "lint": "npm run lint --workspaces"
+    "preview": "npm run preview --workspaces"
   },
-  "keywords": [
-    "react",
-    "vite",
-    "module-federation",
-    "micro-frontend"
-  ],
-  "author": "",
-  "license": "MIT"
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "@vitejs/plugin-react": "^4.2.0",
+    "@originjs/vite-plugin-federation": "^1.2.0"
+  }
 }
